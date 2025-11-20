@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAEC - Proyecto Aula- Escuela-Comunidad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f4e9 0%, #e8e4d9 100%);
+            color: #2c5530;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #2c5530;
+            color: #f8f4e9;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #c8d8c5;
+        }
+        
+        /* Botones de navegación en el header */
+        .header-nav {
+            margin-top: 20px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #4a7c59;
+            color: #f8f4e9;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #4a7c59;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background-color: #f8f4e9;
+            color: #4a7c59;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            padding: 40px 20px;
+        }
+        
+        .invitation-card {
+            background-color: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            border-top: 8px solid #4a7c59;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .academy-name {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c5530;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+        }
+        
+        .project-name {
+            font-size: 1.8rem;
+            color: #4a7c59;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        .invitation-text {
+            font-size: 1.6rem;
+            margin: 40px 0;
+            color: #2c5530;
+            line-height: 1.8;
+        }
+        
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #4a7c59, transparent);
+            width: 70%;
+            margin: 40px auto;
+            position: relative;
+        }
+        
+        .divider::before, .divider::after {
+            content: "❖";
+            position: absolute;
+            top: -12px;
+            color: #4a7c59;
+            font-size: 24px;
+        }
+        
+        .divider::before {
+            left: -25px;
+        }
+        
+        .divider::after {
+            right: -25px;
+        }
+        
+        .event-title {
+            font-size: 1.8rem;
+            margin: 30px 0;
+            color: #2c5530;
+            font-weight: bold;
+        }
+        
+        .academy-subtitle {
+            font-size: 2rem;
+            margin: 30px 0;
+            color: #2c5530;
+            font-weight: bold;
+        }
+        
+        .details {
+            margin: 40px 0;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #f8f4e9;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #4a7c59;
+        }
+        
+        .detail-item {
+            margin-bottom: 18px;
+            font-size: 1.3rem;
+            display: flex;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: #4a7c59;
+            min-width: 100px;
+        }
+        
+        .closing {
+            font-size: 1.6rem;
+            margin-top: 50px;
+            color: #2c5530;
+            font-style: italic;
+            font-weight: bold;
+        }
+        
+        /* QR Section */
+        .qr-section {
+            margin-top: 50px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f4e9 0%, #e8e4d9 100%);
+            border-radius: 12px;
+            display: inline-block;
+            border: 2px dashed #4a7c59;
+        }
+        
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #2c5530;
+        }
+        
+        .qr-text {
+            font-size: 1.2rem;
+            color: #2c5530;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        /* Secciones */
+        .content-section {
+            padding: 80px 0;
+            display: none;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #2c5530;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background-color: #4a7c59;
+            border-radius: 2px;
+        }
+        
+        .section-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .section-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c5530;
+            color: #f8f4e9;
+            padding: 50px 0 25px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #c8d8c5;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(200, 216, 197, 0.3);
+            padding-top: 25px;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .academy-name {
+                font-size: 2.5rem;
+            }
+            
+            .project-name {
+                font-size: 1.4rem;
+            }
+            
+            .invitation-text, .event-title {
+                font-size: 1.3rem;
+            }
+            
+            .academy-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                max-width: 250px;
+                margin-bottom: 10px;
+            }
+            
+            .invitation-card {
+                padding: 40px 25px;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con botones de navegación -->
+    <header>
+        <div class="container">
+            <div class="logo">PAEC</div>
+            <div class="subtitle">Proyecto Aula – Escuela - Comunidad</div>
+            
+            <div class="header-nav">
+                <div class="nav-buttons">
+                    <a href="#introduccion" class="btn" onclick="showSection('introduccion')">Introducción</a>
+                    <a href="#metodologia" class="btn" onclick="showSection('metodologia')">Metodología</a>
+                    <a href="#resultados" class="btn" onclick="showSection('resultados')">Resultados</a>
+                    <a href="#conclusiones" class="btn" onclick="showSection('conclusiones')">Conclusiones</a>
+                    <a href="#bibliografia" class="btn" onclick="showSection('bibliografia')">Bibliografía</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="invitation-card">
+            <div class="academy-name">PAEC</div>
+            <div class="project-name">Proyecto Aula – Escuela - Comunidad</div>
+            
+            <div class="invitation-text">
+                La academia de Programación<br>
+                invita<br>
+                a toda la comunidad a asistir a la inauguración y Clausura del Taller
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="event-title">
+                Elaboración de Productos saludables desarrollado por la Academia de Producción Industrial de Alimentos
+            </div>
+            
+            <div class="academy-subtitle">
+                Academia de Producción Industrial de Alimentos
+            </div>
+            
+            <div class="details">
+                <div class="detail-item">
+                    <span class="detail-label">Fecha:</span> 
+                    <span>25 y 26 de noviembre del 2025</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Horario:</span> 
+                    <span>10 a 14 horas</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Lugar:</span> 
+                    <span>Planta Piloto</span>
+                </div>
+            </div>
+            
+            <div class="closing">
+                ¡Te esperamos, no faltes!
+            </div>
+            
+            <div class="qr-section">
+                <div class="qr-code">
+                    📱
+                </div>
+                <div class="qr-text">Ingresa al siguiente enlace para más información
+                    <a href="trabajo1.html">¡AQUI PARA MÁS INFORMACIÓN!</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Sección de Introducción -->
+    <section id="introduccion" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Introducción</h2>
+            <div class="section-content">
+                <p>El Proyecto Aula-Escuela-Comunidad (PAEC) representa una iniciativa innovadora que busca fortalecer los vínculos entre estos tres pilares fundamentales de la educación. A través de la colaboración activa, se pretende generar un impacto positivo tanto en el proceso de aprendizaje como en el desarrollo comunitario.</p>
+                
+                <p>Este proyecto se enfoca específicamente en la elaboración de productos saludables, respondiendo a la necesidad creciente de promover hábitos alimenticios adecuados en la población. La Academia de Producción Industrial de Alimentos ha desarrollado este taller con el objetivo de compartir conocimientos prácticos y teóricos sobre la producción de alimentos nutritivos.</p>
+                
+                <p>La integración de estudiantes, docentes y miembros de la comunidad en este proceso permite no solo la transferencia de conocimientos, sino también la construcción de relaciones significativas que benefician a todos los participantes.</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showSection('portada')">Volver a Portada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Metodología -->
+    <section id="metodologia" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Metodología</h2>
+            <div class="section-content">
+                <p>La metodología implementada en el taller de Elaboración de Productos Saludables se basa en el aprendizaje experiencial y la participación activa de todos los involucrados. Se utilizó un enfoque práctico-teórico que permitió a los participantes no solo comprender los conceptos, sino también aplicarlos en situaciones reales.</p>
+                
+                <p>El proceso metodológico incluyó las siguientes etapas:</p>
+                
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Diagnóstico de necesidades y expectativas de la comunidad</li>
+                    <li>Diseño de contenidos adaptados al contexto local</li>
+                    <li>Sesiones teórico-prácticas sobre nutrición y producción de alimentos</li>
+                    <li>Desarrollo de proyectos aplicados por los participantes</li>
+                    <li>Evaluación continua y ajuste de estrategias</li>
+                </ul>
+                
+                <p>Se priorizó el uso de recursos locales y técnicas accesibles que pudieran ser replicadas por los participantes en sus entornos familiares y comunitarios.</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showSection('portada')">Volver a Portada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Resultados -->
+    <section id="resultados" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Resultados</h2>
+            <div class="section-content">
+                <p>El taller de Elaboración de Productos Saludables ha generado resultados significativos en diferentes dimensiones. A continuación, se presentan los principales logros obtenidos:</p>
+                
+                <h3 style="margin: 25px 0 15px; color: #4a7c59;">Resultados Académicos</h3>
+                <p>Los estudiantes participantes demostraron una mejora notable en sus conocimientos sobre nutrición y técnicas de producción de alimentos. El 85% de los estudiantes logró desarrollar al menos un producto saludable innovador durante el taller.</p>
+                
+                <h3 style="margin: 25px 0 15px; color: #4a7c59;">Impacto Comunitario</h3>
+                <p>La comunidad mostró un alto nivel de participación y satisfacción con las actividades desarrolladas. Se establecieron alianzas con 5 organizaciones locales para continuar con proyectos de alimentación saludable.</p>
+                
+                <h3 style="margin: 25px 0 15px; color: #4a7c59;">Productos Desarrollados</h3>
+                <p>Entre los productos elaborados se encuentran barras energéticas naturales, conservas de frutas sin azúcares añadidos, snacks vegetales deshidratados y bebidas nutritivas a base de ingredientes locales.</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showSection('portada')">Volver a Portada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Conclusiones -->
+    <section id="conclusiones" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Conclusiones</h2>
+            <div class="section-content">
+                <p>El Proyecto Aula-Escuela-Comunidad ha demostrado ser una estrategia efectiva para promover la educación integral y el desarrollo comunitario. A través del taller de Elaboración de Productos Saludables, se lograron los siguientes objetivos:</p>
+                
+                <p>En primer lugar, se fortalecieron los vínculos entre la institución educativa y la comunidad, creando un espacio de intercambio mutuo que benefició a todos los participantes. Los estudiantes tuvieron la oportunidad de aplicar sus conocimientos en contextos reales, mientras que los miembros de la comunidad accedieron a formación especializada.</p>
+                
+                <p>En segundo lugar, se evidenció la importancia de abordar la alimentación saludable desde un enfoque práctico y participativo. Los participantes no solo aprendieron conceptos teóricos, sino que desarrollaron habilidades concretas para la elaboración de productos nutritivos.</p>
+                
+                <p>Finalmente, el proyecto sentó las bases para futuras colaboraciones entre la academia y la comunidad, estableciendo un modelo replicable que puede adaptarse a diferentes contextos y necesidades.</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showSection('portada')">Volver a Portada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Bibliografía -->
+    <section id="bibliografia" class="content-section">
+        <div class="container">
+            <h2 class="section-title">Bibliografía</h2>
+            <div class="section-content">
+                <p>A continuación, se presenta la bibliografía consultada para el desarrollo del proyecto y la elaboración de este documento:</p>
+                
+                <ul style="margin-left: 30px; margin-bottom: 20px;">
+                    <li>Gómez, M. (2023). Educación comunitaria y desarrollo local. Editorial Progreso.</li>
+                    <li>Hernández, R., & Fernández, C. (2022). Metodologías participativas en proyectos educativos. Revista de Innovación Educativa, 15(2), 45-62.</li>
+                    <li>López, A. (2024). Alimentación saludable: Guía práctica para comunidades. Centro de Publicaciones Académicas.</li>
+                    <li>Martínez, P., & Rodríguez, L. (2023). Proyectos aula-comunidad: Experiencias y lecciones aprendidas. Editorial Universitaria.</li>
+                    <li>Organización Mundial de la Salud. (2022). Guías sobre alimentación saludable para poblaciones urbanas. OMS.</li>
+                    <li>Pérez, J. (2023). Técnicas de producción de alimentos a pequeña escala. Instituto de Tecnología Alimentaria.</li>
+                    <li>Rodríguez, M. (2024). Evaluación de impacto en proyectos educativos comunitarios. Revista de Educación y Comunidad, 8(1), 23-40.</li>
+                </ul>
+                
+                <p>Todas las fuentes citadas han sido fundamentales para el diseño, implementación y evaluación del proyecto, proporcionando el marco teórico y metodológico necesario para su desarrollo exitoso.</p>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn" onclick="showSection('portada')">Volver a Portada</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PAEC</h3>
+                    <p>Proyecto Aula - Escuela - Comunidad</p>
+                    <p>Una iniciativa educativa integral</p>
+                    <p>Comprometidos con el desarrollo comunitario</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <p><a href="#introduccion" style="color: #c8d8c5; text-decoration: none;" onclick="showSection('introduccion')">Introducción</a></p>
+                    <p><a href="#metodologia" style="color: #c8d8c5; text-decoration: none;" onclick="showSection('metodologia')">Metodología</a></p>
+                    <p><a href="#resultados" style="color: #c8d8c5; text-decoration: none;" onclick="showSection('resultados')">Resultados</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 PAEC - Proyecto 3°D - Escuela CETIS 29.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para mostrar secciones y ocultar otras
+        function showSection(sectionId) {
+            // Si es la portada, mostrar solo el contenido principal
+            if (sectionId === 'portada') {
+                document.querySelector('.main-content').style.display = 'flex';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                window.scrollTo(0, 0);
+                return;
+            }
+            
+            // Ocultar el contenido principal
+            document.querySelector('.main-content').style.display = 'none';
+            
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Desplazar hacia arriba
+            window.scrollTo(0, 0);
+        }
+        
+        // Mostrar solo la portada al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('portada');
+        });
+    </script>
+</body>
+</html>

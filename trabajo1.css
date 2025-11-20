@@ -1,0 +1,144 @@
+
+
+body{
+    font-family: "Roboto Condensed", sans-serif;
+}
+
+:root{
+    --primary-color: #bb8438;
+    --background-color: #ae88456d;
+    --dark-color: #ffffff00;
+}
+
+html{
+    font-size: 62.5%;
+    font-family: 'popins', sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    max-width: 120rem;
+    margin: 0 auto;
+}
+
+.container-hero{
+    background-color: var(--primary-color);
+
+}
+
+.container-logo{
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+}
+
+
+.container-logo h1{
+    text-decoration: none;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.container-navarb{
+    background-color: #a8732a;
+}
+
+.navarb{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+
+}
+ .navarb .fa-bars{
+    display: none;
+ }
+
+ .menu{
+    display: flex;
+    gap: 2rem;
+ }
+
+ .menu li{
+    list-style: none;
+ }
+
+ .menu a{
+    text-decoration: none;
+    font-size: 1.3rem;
+    color: black;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+ }
+
+ .menu a::after{
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background-color: #fff;
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translate(-50%, 50%) ;
+    opacity: 0;
+    transition: all .3s ease;
+ }
+
+ .menu a:hover::after{
+    opacity: 1;
+ }
+
+ .menu a:hover{
+    color:#fff
+ }
+ 
+ .container{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.h1{
+    color:rgb(68, 45, 15);
+    font-family: Verdana, Geneva, Tahoma, sans-serif; 
+    font-size: 40px;
+}
+
+.body{
+    background-color: beige;
+}
+
+.importante{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+}
+
+.parrafo{
+    color:rgb(114, 83, 42);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 20px;
+}
+
+.h2{
+    color:rgb(98, 63, 18);
+    font-size: 35px;
+}
+
+.imagenes{
+    height: 120px;
+}
+
+.cont {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ 
